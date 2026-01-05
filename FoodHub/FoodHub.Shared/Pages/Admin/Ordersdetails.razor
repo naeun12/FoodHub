@@ -1,0 +1,291 @@
+﻿@using Controller;
+@using Microsoft.VisualBasic.FileIO
+@using Models;
+@using System.IO;
+@using static System.Net.WebRequestMethods
+@inject Controller.orderDetailscontroller orderDetailscontroller
+
+@page "/Orderdetails"
+
+
+<div class="container-fluid">
+    <div class="row flex-nowrap">
+        <div class="col-auto col-md-3 col-xl-2 px-sm-2 px-0 bg-dark">
+            <div class="d-flex flex-column align-items-center align-items-sm-start px-3 pt-2 text-white min-vh-100">
+                <a href="/" class="d-flex align-items-center pb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+                    <span class="fs-5 d-none d-sm-inline">Order Details</span>
+                </a>
+
+                <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start" id="menu">
+                    <li class="nav-item">
+                        <NavLink class="nav-link align-middle px-0 text-white" href="Dashboard">
+                            <i class="fs-4 bi-house-door-fill"></i> <span class="ms-1 d-none d-sm-inline">Dashboard</span>
+                        </NavLink>
+                    </li>
+
+                    <li>
+                        <NavLink class="nav-link px-0 align-middle text-white" href="CustomerManagement">
+
+                            <i class="fs-4 bi-speedometer2"></i> <span class="ms-1 d-none d-sm-inline">Customers</span>
+
+                        </NavLink>
+
+                    </li>
+
+                    <li>
+                        <NavLink class="nav-link px-0 align-middle text-white" href="FoodManagement">
+                            <i class="fs-4 bi-cart-fill"></i> <span class="ms-1 d-none d-sm-inline">Foods</span>
+                        </NavLink>
+                    </li>
+                    <li>
+                        <NavLink class="nav-link px-0 align-middle text-white" href="Orders">
+                            <i class="fs-4 bi-cart-fill"></i> <span class="ms-1 d-none d-sm-inline">Orders</span>
+                        </NavLink>
+                    </li>
+                    <li>
+                        <NavLink class="nav-link px-0 align-middle text-white" href="Sales">
+                            <i class="fs-4 bi-cart-fill"></i> <span class="ms-1 d-none d-sm-inline">Sales</span>
+                        </NavLink>
+                    </li>
+                    <li>
+                        <NavLink class="nav-link px-0 align-middle text-white" href="Orderdetails">
+                            <i class="fs-4 bi-cart-fill"></i> <span class="ms-1 d-none d-sm-inline">OrderDetails</span>
+                        </NavLink>
+                    </li>
+
+
+                </ul>
+
+                <hr>
+
+                    <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" >
+                        <span class="d-none d-sm-inline mx-1">Admin</span>
+                    </a>
+                    <button class=" btn btn-primary">Logout</button>
+                    
+                    
+            </div>
+        </div>
+
+        <div class="col py-3">
+            <div class="container d-flex flex-column">
+
+                <div class="content flex-grow-1 mb-3">
+                    <h1>Orders Details</h1>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead class="bg-dark text-white">
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Food ID</th>
+                                <th scope="col">Food Name</th>
+                                <th scope="col">Price</th>
+                                <th scope="col">Quantity</th>
+                                <th scope="col">Total Amount</th>
+
+                                <th scope="col">Actions</th>
+
+
+
+
+
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @foreach (var order in orders)
+                            {
+                                <tr>
+                                    <th scope="row">@order.order_id</th>
+                                    <td>@order.fkfood_id</td>
+
+                                    <td>@order.food_name</td>
+                                    <td>@order.price</td>
+                                    <td>@order.quantity</td>
+
+                                    <td>
+                                        @order.total_amount
+                                    </td>
+
+                                    <td>
+                                        <button class="btn btn-primary " @onclick="()=>ReadModal(order)">Read</button>
+                                        <button class="btn btn-danger" @onclick="DeleteModal">Delete</button>
+
+                                    </td>
+
+
+
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+                    <div class="d-flex justify-content-center align-items-center">
+                        <button @onclick="PreviousPage" class="btn btn-danger" disabled="@(!hasPreviousPage)">Previous</button>
+                        <button @onclick="NextPage" class="btn btn-primary" disabled="@(!hasNextPage)">Next</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<!--modal add movies-->
+
+@if (isReadModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" role="dialog" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title modal-dialog-centered">View Order Details</h5>
+                    <button type="button" class="btn-close" @onclick="CloseReadModal"></button>
+                </div>
+                
+
+                    <div class="modal-body centered-modal-body">
+                        <img src="~/favicon.png" class="img-fluid" />
+                        <div class="content py-2">
+                            <span>Order Id: <span>1</span></span>
+                        </div>
+                    <div class="content py-2">
+                        <span>Customer name: <span>@details.customer_name  @details.customer_lastname</span></span>
+                    </div>
+                        <div class="content py-2">
+                            <span>Food Name: <span>@details.food_name</span></span>
+                        </div>
+                        <div class="content py-2">
+                        <span>Quantity: <span>@details.quantity</span></span>
+                        </div>
+                        <div class="content py-2">
+                        <span>Price: <span>@details.price</span></span>
+                        </div>
+                        <div class="content py-2">
+                        <span>Total Amount: <span>@details.total_amount</span></span>
+                        </div>
+                    </div>
+
+
+
+
+
+
+
+               
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="CloseReadModal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <style>
+        .centered-modal-body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+            .centered-modal-body img {
+                max-width: 150px;
+                margin-bottom: 1rem;
+            }
+    </style>
+}
+@if (isDeleteModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" role="dialog" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title modal-dialog-centered">Delete Food!</h5>
+                    <button type="button" class="btn-close" @onclick="CloseDeleteModal"></button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="content col-md-5 md-2 py-2 w-100 ">
+                        <span class="fs-5 ">Are your sure to delete this Order!</span>
+
+
+                    </div>
+
+
+
+
+
+
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger">Delete</button>
+
+                    <button type="button" class="btn btn-secondary" @onclick="CloseDeleteModal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private bool isModalOpen = false;
+    private bool isDeleteModal = false;
+    private bool isReadModal = false;
+    private List<Models.Orders> orders = new List<Models.Orders>();
+    private Models.Orders details = new Models.Orders();
+    private int pageNumber = 1;
+    private int pageSize = 10;
+    private bool DisplayMessage = false;
+    private string message = "";
+    private bool hasNextPage = false;
+    private bool hasPreviousPage => pageNumber > 1;
+
+    private void ReadModal(Models.Orders detail)
+    {
+        isReadModal = true;
+        details = detail;
+    }
+
+    private void CloseReadModal()
+    {
+        isReadModal = false;
+    }
+    private void CloseDeleteModal()
+    {
+        isDeleteModal = false;
+    }
+    private void DeleteModal()
+    {
+        isDeleteModal = true;
+    }
+    private async Task LoadOrders()
+    {
+        orders = await orderDetailscontroller.LoadOrder(pageNumber, pageSize);
+        hasNextPage = orders.Count == pageSize;
+    }
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadOrders();
+    }
+    private async Task PreviousPage()
+    {
+        if (pageNumber > 1)
+        {
+            pageNumber--;
+            await LoadOrders();
+        }
+    }
+
+    private async Task NextPage()
+    {
+        if (hasNextPage)
+        {
+            pageNumber++;
+            await LoadOrders();
+        }
+    }
+
+}
+

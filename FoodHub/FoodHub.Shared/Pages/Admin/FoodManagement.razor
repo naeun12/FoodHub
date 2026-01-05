@@ -1,0 +1,578 @@
+﻿@using Controller;
+@using Microsoft.VisualBasic.FileIO
+@using Models;
+@using System.IO;
+@using static System.Net.WebRequestMethods
+@page "/FoodManagement"
+@inject Controller.MariaDbService MariaDbService
+
+
+
+<div class="container-fluid">
+
+    <div class="row flex-nowrap">
+        <div class="col-auto col-md-0 col-xl-2 px-sm-2 px-0 bg-dark">
+            <div class="d-flex flex-column align-items-center align-items-sm-start px-3 pt-2 text-white min-vh-100">
+                <a href="/FoodManagement" class="d-flex align-items-center pb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+                    <span class="fs-5 d-none d-sm-inline">FoodManangement</span>
+                </a>
+
+
+                <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start" id="menu">
+                    <li class="nav-item">
+                        <NavLink class="nav-link align-middle px-0 text-white" href="Dashboard">
+                            <i class="fs-4 bi-house-door-fill"></i> <span class="ms-1 d-none d-sm-inline">Dashboard</span>
+                        </NavLink>
+                    </li>
+
+                    <li>
+                        <NavLink class="nav-link px-0 align-middle text-white" href="CustomerManagement">
+
+                            <i class="fs-4 bi-speedometer2"></i> <span class="ms-1 d-none d-sm-inline">Customers</span>
+
+                        </NavLink>
+
+                    </li>
+
+                    <li>
+                        <NavLink class="nav-link px-0 align-middle text-white" href="FoodManagement">
+                            <i class="fs-4 bi-cart-fill"></i> <span class="ms-1 d-none d-sm-inline">Foods</span>
+                        </NavLink>
+                    </li>
+                    <li>
+                        <NavLink class="nav-link px-0 align-middle text-white" href="Orders">
+                            <i class="fs-4 bi-cart-fill"></i> <span class="ms-1 d-none d-sm-inline">Orders</span>
+                        </NavLink>
+                    </li>
+                    <li>
+                        <NavLink class="nav-link px-0 align-middle text-white" href="Sales">
+                            <i class="fs-4 bi-cart-fill"></i> <span class="ms-1 d-none d-sm-inline">Sales</span>
+                        </NavLink>
+                    </li>
+                    <li>
+                        <NavLink class="nav-link px-0 align-middle text-white" href="Orderdetails">
+                            <i class="fs-4 bi-cart-fill"></i> <span class="ms-1 d-none d-sm-inline">OrderDetails</span>
+                        </NavLink>
+                    </li>
+
+
+                </ul>
+
+                <hr>
+
+                <div class="dropdown pb-4">
+                    <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
+                        <img src="https://github.com/mdo.png" alt="User Image" width="30" height="30" class="rounded-circle">
+                        <span class="d-none d-sm-inline mx-1">User</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="#">Sign out</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col py-3">
+            <div class="container d-flex flex-column">
+
+                <div class="content flex-grow-1 mb-3">
+                    <h1>Food Management</h1>
+                </div>
+                @if (DisplayMessage)
+                {
+                    <div id="success-alert" class="alert alert-success text-center">@message</div>
+
+                }
+
+                <div class="px-1 mb-5">
+                    <button class="btn btn-primary" @onclick="ShowModal">Add Foods</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead class="bg-black text-white">
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Food</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">Description</th>
+
+                                <th scope="col">Quantity</th>
+                                <th scope="col">Price</th>
+                                <th scope="col">Expiration Date </th>
+                                <th scope="col">Actions</th>
+
+
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var food in foods)
+                            {
+                                <tr>
+                                    <th scope="row">@food.Id</th>
+                                    <td>@food.FoodName</td>
+                                    <td>@food.FoodDescription</td>
+                                    <td>@food.FoodCategory</td>
+                                    <td>@food.Quantity</td>
+                                    <td>@food.Price</td>
+
+                                    <td>@food.ExpirationDate.ToShortDateString()</td>
+                                
+
+                                    <td>
+                                        <button class="btn btn-success" @onclick="() => UpdateModal(food)">Update</button>
+                                        <button class="btn btn-primary" @onclick="() => ReadModal(food)">Read</button>
+                                        <button class="btn btn-danger" @onclick="() => DeleteModal(food)">Delete</button>
+
+                                    </td>
+
+
+
+                                </tr>
+                            }
+                        </tbody>
+                        
+                       
+                    </table>
+                    <div class="d-flex justify-content-center align-content-center">
+                        <button @onclick="PreviousPage" class="btn btn-danger" disabled="@(!hasPreviousPage)">Previous</button>
+                        <button @onclick="NextPage" class="btn btn-primary" disabled="@(!hasNextPage)">Next</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<!--modal add movies-->
+@if (isModalOpen)
+{
+    <div class="modal fade show d-block" tabindex="-1" role="dialog" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title modal-dialog-centered">Add Foods</h5>
+                    <button type="button" class="btn-close" @onclick="CloseModal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="content col-md-5 display-2 py-2 d-flex justify-content-center align-content-center">
+                        <InputFile OnChange="OnImageSelected" class="form-control" accept="image/*" />
+                    </div>
+                    <div class="content col-md-5 md-2 py-2 w-100 ">
+                        <input class="form-control" @bind="newFood.FoodName" placeholder="Food Name" />
+
+
+                    </div>
+                    <div class="content col-md-5 md-2 py-2 w-100 ">
+                        <input class="form-control" @bind="newFood.FoodCategory" placeholder="Food Category" />
+
+                    </div>
+                    <div class="content col-md-5 md-2 py-2 w-100 ">
+                        <input class="form-control" @bind="newFood.FoodDescription" placeholder="Food Description" />
+
+                    </div>
+                    <div class="content col-md-5 md-2 py-2 w-100 ">
+
+                        <input class="form-control" @bind="newFood.Quantity" placeholder="Quantity" />
+
+
+                    </div>
+                    <div class="content col-md-5 md-2 py-2 w-100 ">
+                        <input class="form-control" @bind-value="newFood.ExpirationDate" type="date" placeholder="Expiration Date" />
+
+                    </div>
+                    <div class="content col-md-5 md-2 py-2 w-100">
+
+                        <input class="form-control" @bind="newFood.Price" placeholder="Price" />
+
+                    </div>
+
+
+
+
+
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="CloseModal">Close</button>
+                    <button type="button" class="btn btn-primary" @onclick="AddFood">Adding Foods</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+@if (isUpdateModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" role="dialog" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title modal-dialog-centered">Update Foods</h5>
+                    <button type="button" class="btn-close" @onclick="CloseUpdateModal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="content col-md-5 display-2 py-2 d-flex justify-content-center align-content-center">
+                        <input type="file" class="form-control d-flex justify-content-center align-content-center" name="name" value="" />
+                    </div>
+                    <div class="content col-md-5 md-2 py-2 w-100 ">
+                        <input class="form-control" @bind="updateFood.FoodName" placeholder="@newFood.FoodName" />
+
+
+                    </div>
+                    <div class="content col-md-5 md-2 py-2 w-100 ">
+                        <input class="form-control" @bind="updateFood.FoodCategory" placeholder="@newFood.FoodCategory" />
+
+                    </div>
+                    <div class="content col-md-5 md-2 py-2 w-100">
+
+                        <input class="form-control" @bind="updateFood.FoodDescription" placeholder="@newFood.FoodDescription" />
+
+                    </div>
+
+                    <div class="content col-md-5 md-2 py-2 w-100 ">
+
+                        <input class="form-control" @bind="updateFood.Quantity" placeholder="newFood.Quantity" />
+
+
+                    </div>
+                    <div class="content col-md-5 md-2 py-2 w-100 ">
+                        <input class="form-control" @bind="updateFood.Price" type="text" placeholder="newFood.Price" />
+
+                    </div>
+                    <div class="content col-md-5 md-2 py-2 w-100 ">
+                        <input class="form-control" @bind="updateFood.ExpirationDate" type="date" placeholder="newFood.ExpirationDate" />
+
+                    </div>
+
+
+
+
+
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="CloseUpdateModal">Close</button>
+                    <button type="button" class="btn btn-primary" @onclick="UpdateFood">Update Foods</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!--Read Modal-->
+@if (isReadModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" role="dialog" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title modal-dialog-centered">Food Info</h5>
+                    <button type="button" class="btn-close" @onclick="CloseReadModal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="content col-md-5 display-2 py-2 d-flex justify-content-center align-content-center">
+                        <img src="~/favicon.png"/>
+                    </div>
+                    <div class="content col-md-5 md-2 py-2 w-100 ">
+                        <span class="fs-5 ">Food Name <span>@newFood.FoodName</span></span>
+
+
+                    </div>
+                    <div class="content col-md-5 md-2 py-2 w-100 ">
+                        <span class="fs-5 ">Food Category <span>@newFood.FoodCategory</span></span>
+
+                    </div>
+                    <div class="content col-md-5 md-2 py-2 w-100 ">
+
+                        <span class="fs-5 ">Quantity <span>@newFood.Quantity</span></span>
+
+
+
+                    </div>
+                    <div class="content col-md-5 md-2 py-2 w-100 ">
+                        <span class="fs-5 ">Price <span>@newFood.Price</span></span>
+
+
+                    </div>
+                    <div class="content col-md-5 md-2 py-2 w-100">
+
+                        <span class="fs-5">@newFood.ExpirationDate.ToString("MM/dd/yyyy")</span>
+
+
+                    </div>
+
+
+
+
+
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="CloseReadModal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+@if (isDeleteModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" role="dialog" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title modal-dialog-centered">Delete Food!</h5>
+                    <button type="button" class="btn-close" @onclick="CloseDeleteModal"></button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="content col-md-5 md-2 py-2 w-100 ">
+                        <p>Are you sure you want to delete @foodToDelete?.FoodName?</p>
+
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" @onclick=" ConfirmDelete">Delete</button>
+
+                    <button type="button" class="btn btn-secondary" @onclick="CloseDeleteModal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+
+
+
+@code {
+    private bool DisplayMessage = false;
+    private string message = "";
+    private bool isModalOpen = false;
+    private bool isDeleteModal = false;
+    private bool isReadModal = false;
+    private bool isUpdateModal = false;
+    private bool isConfirmDelete = false;
+    private string dbResult;
+    private List<Food> foods = new List<Food>();
+    private Food newFood = new Food();
+    private Food foodToDelete;
+    private Food NewFoods;
+    private Food updateFood = new Food();
+    private string foodImagePreview; 
+    private int id = 0;
+    private int pageNumber = 1;
+    private int pageSize = 10;
+    private bool hasNextPage = false;
+    private bool hasPreviousPage => pageNumber > 1;
+
+
+
+
+
+    private void ShowModal()
+    {
+        isModalOpen = true;
+    }
+    private void CloseModal()
+    {
+        isModalOpen = false;
+    }
+    private void ReadModal(Food food)
+    {
+        isReadModal = true;
+        newFood = food;
+
+    }
+    private void CloseReadModal()
+    {
+        isReadModal = false;
+    }
+    private void DeleteModal(Food food)
+    {
+        isDeleteModal = true;
+        foodToDelete = food;
+    }
+    private void CloseDeleteModal()
+    {
+        isDeleteModal = false;
+    }
+    private void UpdateModal(Food food)
+    {
+
+        isUpdateModal = true;
+        id = food.Id;
+
+        updateFood = food;
+    }
+
+    private void CloseUpdateModal()
+    {
+        isUpdateModal = false;
+    }
+    private async Task LoadFoods()
+    {
+        foods = await MariaDbService.LoadFoods(pageNumber, pageSize);
+        hasNextPage = foods.Count == pageSize;
+    }
+
+    private async Task PreviousPage()
+    {
+        if (pageNumber > 1)
+        {
+            pageNumber--;
+            await LoadFoods();
+        }
+    }
+
+    private async Task NextPage()
+    {
+        if (hasNextPage)
+        {
+            pageNumber++;
+            await LoadFoods();
+        }
+    }
+
+    private async void ConfirmDelete()
+    {
+        if (foodToDelete != null)
+        {
+            try
+            {
+                await MariaDbService.DeleteFood(foodToDelete.Id);
+                foods.Remove(foodToDelete);
+                foodToDelete = null;
+
+                message = "Successfully Deleted";
+            }
+            catch (Exception ex)
+            {
+                message = $"Error deleting food: {ex.Message}";
+            }
+            finally
+            {
+                DisplayMessage = true;
+                isDeleteModal = false;
+            }
+        }
+
+    }
+
+    private async Task AddFood()
+    {
+        if (newFood != null)
+        {
+            try
+            {
+                await MariaDbService.AddFood(newFood);
+
+                foods.Add(newFood);
+
+                newFood = new Food();
+
+                message = "Successfully Added Food";
+            }
+            catch (Exception ex)
+            {
+                message = $"Error adding food: {ex.Message}";
+            }
+            finally
+            {
+                DisplayMessage = true;
+                isModalOpen = false;
+            }
+        }
+    }
+    private async Task UpdateFood()
+    {
+        if (updateFood != null)
+        {
+            try
+            {
+                await MariaDbService.UpdateFood(id,updateFood);
+
+                var exsitingFood = foods.FirstOrDefault(f => f.Id == id);
+                if (exsitingFood != null)
+                {
+                    var index = foods.IndexOf(exsitingFood);
+                    foods[index] = updateFood;
+
+                }
+                updateFood = new Food();
+
+                message = "Successfully Updated Food!";
+            }
+            catch (Exception ex)
+            {
+                message = $"Error adding food: {ex.Message}";
+            }
+            finally
+            {
+                DisplayMessage = true;
+                isUpdateModal = false;
+            }
+        }
+    }
+
+
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadFoods();
+    }
+    private async Task OnImageSelected(InputFileChangeEventArgs e)
+    {
+        var file = e.File;
+
+        if (file != null)
+        {
+            try
+            {
+                var fileExtension = Path.GetExtension(file.Name);
+                var uniqueFileName = $"{Guid.NewGuid()}{fileExtension}";
+
+                var tempDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+
+                if (!Directory.Exists(tempDirectory))
+                {
+                    Directory.CreateDirectory(tempDirectory);
+                }
+
+                var tempFilePath = Path.Combine(tempDirectory, uniqueFileName);
+
+                using (var fileStream = new FileStream(tempFilePath, FileMode.Create))
+                {
+                    await file.OpenReadStream().CopyToAsync(fileStream);
+                }
+
+                var targetDirectory = Path.Combine(@"C:\Users\niiin\OneDrive\Desktop\it-elect2\FoodHub\FoodHub\FoodHub\Resources\Images\DbImages\");
+
+                if (!Directory.Exists(targetDirectory))
+                {
+                    Directory.CreateDirectory(targetDirectory);
+                }
+
+                var finalFilePath = Path.Combine(targetDirectory, uniqueFileName);
+
+                System.IO.File.Move(tempFilePath, finalFilePath);
+
+                newFood.Images = finalFilePath;
+
+            }
+            catch (Exception ex)
+            {
+                message = $"Error uploading image: {ex.Message}";
+            }
+        }
+}
+
+
+
+
+}
+

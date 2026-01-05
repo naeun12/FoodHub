@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FoodHub.Views.Pages.ProductInfo"
+             BackgroundColor="#F15156">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+
+        </Grid.RowDefinitions>
+
+        <ScrollView Grid.Row="0" VerticalOptions="FillAndExpand">
+            <VerticalStackLayout>
+                <StackLayout HorizontalOptions="FillAndExpand" BackgroundColor="White" Padding="0" Spacing="0">
+                   
+                    <Border>
+                        <Image Source="image3.jpg" 
+                               x:Name="imageFood" 
+                               Aspect="AspectFit" 
+                               HeightRequest="300"/>
+                    </Border>
+
+                    <StackLayout>
+                        <Border BackgroundColor="White" Padding="10">
+                            <StackLayout Padding="5" Spacing="10">
+                                <Grid HorizontalOptions="FillAndExpand">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Label Grid.Column="0" 
+                                           x:Name="lblFoodName" 
+                                           Text="Nike Air Max 2022" 
+                                           FontSize="20" 
+                                           TextColor="Black" 
+                                           Padding="5"/>
+
+                                    <Label Grid.Column="1" 
+                                           x:Name="lblPrice" 
+                                           HorizontalOptions="End" 
+                                           FontSize="20" 
+                                           TextColor="Black" 
+                                           Padding="5"/>
+                                </Grid>
+
+                                <Grid ColumnDefinitions="Auto, Auto, *" 
+                                      Padding="2">
+                                    <Label Grid.Column="0" 
+                                           Text="Sold Out: 3" 
+                                           TextColor="Black" 
+                                           FontSize="13"/>
+                                    <Image Grid.Column="1" 
+                                           Source="star.png" 
+                                           WidthRequest="100" 
+                                           HeightRequest="17" 
+                                           Margin="-30,0,0,0"/>
+                                    <Label Grid.Column="2" 
+                                           Text="Review (1)" 
+                                           TextColor="Black" 
+                                           FontSize="13" 
+                                           Margin="-35,0,0,0"/>
+                                </Grid>
+
+                                <HorizontalStackLayout HorizontalOptions="Start" 
+                                                       Spacing="10">
+                                    <Label Text="Quantity"  
+                                            TextColor="Black" 
+                                            FontSize="13" 
+                                            VerticalOptions="Center"/>
+                                    <Button Text="+" 
+                                             Clicked="addQuantities" 
+                                             TextColor="Black" 
+                                             FontSize="20" 
+                                             WidthRequest="50" 
+                                             BackgroundColor="Transparent" 
+                                             HeightRequest="40" 
+                                             BorderColor="Black" 
+                                             BorderWidth="1" 
+                                             VerticalOptions="Center"/>
+                                    <Label Text="0" 
+                                           FontAttributes="Bold" 
+                                           x:Name="lblQuantity" 
+                                           TextColor="Black" 
+                                           FontSize="13" 
+                                           VerticalOptions="Center"/>
+                                    <Button Text="-" 
+                                             Clicked="MinusQuantities" 
+                                             FontAttributes="Bold" 
+                                             TextColor="Black" 
+                                             BackgroundColor="Transparent" 
+                                             FontSize="13" 
+                                             WidthRequest="50" 
+                                             BorderColor="Black" 
+                                             BorderWidth="1" 
+                                             HeightRequest="40" 
+                                             VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+
+                                <BoxView HorizontalOptions="FillAndExpand" 
+                                          BackgroundColor="Black" 
+                                          HeightRequest="1"/>
+                                <Label Text="" 
+                                       FontSize="0"  
+                                       TextColor="Black" 
+                                       Padding="0"/>
+
+                                <Label Text="Description" 
+                                       FontSize="15"  
+                                       TextColor="Black" 
+                                       Padding="5"/>
+                                <Label x:Name="lblDescription" 
+                                       FontSize="12" 
+                                       TextColor="Black" 
+                                       Padding="5"/>
+                                <StackLayout>
+                                    <VerticalStackLayout>
+                                        <Frame  BackgroundColor="White" IsVisible="True" Opacity="10" BorderColor="Gray">
+                                            <StackLayout>
+                                                <HorizontalStackLayout Spacing="10">
+                                                    <Label Text="Lance Monsanto" FontSize="10" TextColor="Gray">
+                                                    </Label>
+                                                    <Label HorizontalOptions="End" Text="4/5"  FontSize="10" TextColor="Gray">
+                                                    </Label>
+                                                    <Image Source="star.png" WidthRequest="15">
+                                                    </Image>
+                                                </HorizontalStackLayout>
+                                                <StackLayout Padding="10">
+                                                    <Label HorizontalOptions="Start" Text="Way Lami ni!!!"  FontSize="10" TextColor="Gray">
+                                                    </Label>
+                                                </StackLayout>
+                                            </StackLayout>
+                                            
+
+                                        </Frame>
+                                    </VerticalStackLayout>
+                                    <Button Text="View Reviews" 
+                                     BackgroundColor="#F15156" 
+                                     TextColor="White" 
+                                    Clicked="ReviewButton"/>
+
+                                </StackLayout>
+                                
+                                <Label Text="Similar Products" 
+                                       TextColor="Black" 
+                                       FontSize="18" 
+                                       Margin="0,10,0,0" 
+                                       HorizontalOptions="Start" 
+                                       Padding="5"/>
+
+                                <Border>
+                                    <CollectionView x:Name="CategoryView" 
+                                                    Margin="20" 
+                                                    HorizontalOptions="Start" 
+                                                    VerticalOptions="Start" 
+                                                    TranslationX="0" 
+                                                    TranslationY="-10">
+                                        <CollectionView.ItemsLayout>
+                                            <LinearItemsLayout Orientation="Horizontal" 
+                                                               ItemSpacing="20" />
+                                        </CollectionView.ItemsLayout>
+
+                                        <CollectionView.ItemTemplate>
+                                            <DataTemplate>
+                                                <Frame HorizontalOptions="Start" 
+                                                       CornerRadius="15" 
+                                                       HeightRequest="350" 
+                                                       HasShadow="True" 
+                                                       Padding="10" 
+                                                       BackgroundColor="White" 
+                                                       WidthRequest="250"
+                                                       BorderColor="Black">
+                                                    <VerticalStackLayout Spacing="10">
+                                                        <Image Source="image1.jpg" 
+                                                               HeightRequest="100" 
+                                                               WidthRequest="200" 
+                                                               HorizontalOptions="Center" />
+                                                        <BoxView HeightRequest="1" 
+                                                                BackgroundColor="Black" 
+                                                                HorizontalOptions="FillAndExpand" 
+                                                                Margin="0,10,0,0"/>
+                                                        <Label Text="{Binding FoodName}" 
+                                                               TextColor="Gray" 
+                                                               FontSize="16" 
+                                                               HorizontalOptions="Center" />
+                                                        <Label Text="{Binding FoodCategory}" 
+                                                               TextColor="Gray" 
+                                                               FontSize="14" 
+                                                               HorizontalOptions="Center" />
+                                                        <Label Text="{Binding Price, StringFormat='₱{0:F2}'}" 
+                                                               TextColor="Gray" 
+                                                               FontSize="16" 
+                                                               HorizontalOptions="Center" />
+                                                        <Button Text="View" 
+                                                                Clicked="SimilarCategoryFoods"
+                                                                BackgroundColor="#F15156" 
+                                                                TextColor="White" 
+                                                                HorizontalOptions="Center"
+                                                                CommandParameter="{Binding fkfood_id}"/>
+                                                    </VerticalStackLayout>
+                                                </Frame>
+                                            </DataTemplate>
+                                        </CollectionView.ItemTemplate>
+                                    </CollectionView>
+                                </Border>
+                            </StackLayout>
+                        </Border>
+                    </StackLayout>
+                </StackLayout>
+
+                
+            </VerticalStackLayout>
+        </ScrollView>
+        <StackLayout Grid.Row="1" 
+             VerticalOptions="End" 
+             BackgroundColor="#F15156" 
+             Padding="10">
+            <Grid HorizontalOptions="FillAndExpand">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Label Grid.Column="0" 
+               Text="Total Price " 
+               x:Name="lbltotalPrice" 
+               TextColor="White" 
+               FontSize="20" 
+               VerticalOptions="Center" 
+               FontAttributes="Bold"/>
+
+                <Button Grid.Column="1" 
+                Text="Add to cart" 
+                TextColor="White" 
+                VerticalOptions="Center" 
+                FontFamily="Bold" 
+                FontAttributes="Bold"
+                FontSize="10" 
+                BackgroundColor="Transparent" 
+                BorderColor="White" 
+                BorderWidth="1" 
+                Clicked="AddCartButton"/>
+            </Grid>
+        </StackLayout>
+    </Grid>
+</ContentPage>

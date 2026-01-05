@@ -1,0 +1,237 @@
+﻿@using static System.Net.WebRequestMethods
+@using Controller;
+@using Microsoft.VisualBasic.FileIO
+@using Models;
+@using System.IO;
+@inject Controller.salesController salesController
+@page "/Sales"
+
+<div class="container-fluid">
+    <div class="row flex-nowrap">
+        <div class="col-auto col-md-3 col-xl-2 px-sm-2 px-0 bg-dark">
+            <div class="d-flex flex-column align-items-center align-items-sm-start px-3 pt-2 text-white min-vh-100">
+                <a href="/" class="d-flex align-items-center pb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+                    <span class="fs-5 d-none d-sm-inline">Customer</span>
+                </a>
+
+                <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start" id="menu">
+                    <li class="nav-item">
+                        <NavLink class="nav-link align-middle px-0 text-white" href="Dashboard">
+                            <i class="fs-4 bi-house-door-fill"></i> <span class="ms-1 d-none d-sm-inline">Dashboard</span>
+                        </NavLink>
+                    </li>
+
+                    <li>
+                        <NavLink class="nav-link px-0 align-middle text-white" href="CustomerManagement">
+
+                            <i class="fs-4 bi-speedometer2"></i> <span class="ms-1 d-none d-sm-inline">Customers</span>
+
+                        </NavLink>
+
+                    </li>
+
+                    <li>
+                        <NavLink class="nav-link px-0 align-middle text-white" href="FoodManagement">
+                            <i class="fs-4 bi-cart-fill"></i> <span class="ms-1 d-none d-sm-inline">Foods</span>
+                        </NavLink>
+                    </li>
+                    <li>
+                        <NavLink class="nav-link px-0 align-middle text-white" href="Orders">
+                            <i class="fs-4 bi-cart-fill"></i> <span class="ms-1 d-none d-sm-inline">Orders</span>
+                        </NavLink>
+                    </li>
+                    <li>
+                        <NavLink class="nav-link px-0 align-middle text-white" href="Sales">
+                            <i class="fs-4 bi-cart-fill"></i> <span class="ms-1 d-none d-sm-inline">Sales</span>
+                        </NavLink>
+                    </li>
+                    <li>
+                        <NavLink class="nav-link px-0 align-middle text-white" href="Orderdetails">
+                            <i class="fs-4 bi-cart-fill"></i> <span class="ms-1 d-none d-sm-inline">OrderDetails</span>
+                        </NavLink>
+                    </li>
+
+
+                </ul>
+
+                <hr>
+
+                <div class="dropdown pb-4">
+                    <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
+                        <img src="https://github.com/mdo.png" alt="User Image" width="30" height="30" class="rounded-circle">
+                        <span class="d-none d-sm-inline mx-1">User</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="#">Sign out</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col py-3">
+            <div class="container d-flex flex-column">
+
+                <div class="content flex-grow-1 mb-3">
+                    <h1>Sales</h1>
+                </div>
+                @if (DisplayMessage)
+                {
+                    <div id="success-alert" class="alert alert-success text-center">@message</div>
+
+                }
+
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead class="bg-black text-white">
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Sales Date</th>
+                                <th scope="col">Total Amount</th>
+                                <th scope="col">Status</th>
+
+                                <th scope="col">Actions</th>
+
+
+
+
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @foreach (var sale in orders)
+                            {
+
+                            <tr>
+                                 <th scope="row">@sale.order_id</th>
+                                    <td>@sale.order_date</td>
+                                    <td>@sale.total_amount</td>
+                                    <td class="bg-success text-white">@sale.status</td>
+
+                                    <td>
+                                        <button class="btn btn-danger" @onclick="() => DeleteModal(sale)">Delete</button>
+
+                                    </td>
+
+
+
+                                    </tr>
+                                }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+@if (isDeleteModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" role="dialog" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title modal-dialog-centered">Delete Food!</h5>
+                    <button type="button" class="btn-close" @onclick="CloseDeleteModal"></button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="content col-md-5 md-2 py-2 w-100 ">
+                        <span class="fs-5 ">Are your sure to delete this Sales!</span>
+
+
+                    </div>
+
+
+
+
+
+
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" @onclick="ConfirmDelete">Delete</button>
+
+                    <button type="button" class="btn btn-secondary" @onclick="CloseDeleteModal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<!--modal add movies-->
+
+@code {
+    private bool isDeleteModal = false;
+    private List<Models.Orders> orders = new List<Models.Orders>();
+    private bool hasNextPage = false;
+    private bool hasPreviousPage => pageNumber > 1;
+    private int pageSize = 10;
+    private int pageNumber = 1;
+    private string message = "";
+    private Models.Orders orderdelete;
+    private bool DisplayMessage = false;
+
+
+
+    private void CloseDeleteModal()
+    {
+        isDeleteModal = false;
+    }
+    private void DeleteModal(Models.Orders order)
+    {
+        isDeleteModal = true;
+        orderdelete = order;
+
+    }
+    private async Task LoadSales()
+    {
+        orders = await  salesController.LoadOrder(pageNumber, pageSize);
+        hasNextPage = orders.Count == pageSize;
+    }
+   
+    private async void ConfirmDelete()
+    {
+        if (orderdelete != null)
+        {
+            try
+            {
+                bool isDeleted = await salesController.DeleteOrder(orderdelete.order_id);
+
+                if (isDeleted)
+                {
+                    orders.Remove(orderdelete);
+
+                    orderdelete = null;
+
+                    message = "Successfully Deleted";
+                    DisplayMessage = true;
+                }
+                else
+                {
+                    message = "Failed to delete the order.";
+                    DisplayMessage = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                // Log the error and display an error message
+                Console.WriteLine($"Error deleting order: {ex.Message}");
+                message = $"Error deleting order: {ex.Message}";
+                DisplayMessage = true;
+            }
+            finally
+            {
+                // Optionally, close the modal or reset the UI
+                isDeleteModal = false;
+            }
+        }
+    }
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadSales();
+    }
+}
+

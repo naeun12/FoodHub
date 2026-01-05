@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FoodHub.Views.Pages.Cart"
+             Background="#F15156">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+
+        </Grid.RowDefinitions>
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20">
+             
+                <Label Text="My Cart" FontSize="30" HorizontalOptions="Center" TextColor="Black"/>
+                
+                <Frame BackgroundColor="Green" Margin="2,10" IsVisible="False" x:Name="PopupMessage">
+                    <Label Text="" HorizontalOptions="Center" FontAttributes="Bold" x:Name="lblpopupmessage">
+                    </Label>
+                </Frame>
+                       
+                <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+                
+                <BoxView HorizontalOptions="FillAndExpand" BackgroundColor="Black" HeightRequest="3"/>
+               
+                <CollectionView x:Name="FoodListView">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                    </CollectionView.ItemsLayout>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame BackgroundColor="White" BorderColor="Black" Padding="30" CornerRadius="5" Margin="0,10,0,0">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <!-- Food Image -->
+                                    <Image Grid.RowSpan="2" Source="image1.jpg" WidthRequest="100" HeightRequest="100" HorizontalOptions="Start" VerticalOptions="Center"/>
+
+                                    <!-- Food Information -->
+                                    <StackLayout Grid.Column="1" VerticalOptions="End" HorizontalOptions="Start" Spacing="8" Padding="5">
+                                        <HorizontalStackLayout Spacing="5">
+                                            <Label Text="Food Name: " FontSize="12" TextColor="Black" />
+                                            <Label Text="{Binding food_name}" FontSize="12" TextColor="Black"/>
+                                        </HorizontalStackLayout>
+                                        <HorizontalStackLayout Spacing="5">
+                                            <Label Text="Category: " FontSize="12" TextColor="Black"/>
+                                            <Label Text="{Binding food_category}" FontSize="12" TextColor="Black"/>
+                                        </HorizontalStackLayout>
+                                        <HorizontalStackLayout Spacing="5">
+                                            <Label Text="Quantity: " FontSize="12" TextColor="Black"/>
+                                            <Label Text="{Binding quantity}" FontSize="12" TextColor="Black"/>
+                                        </HorizontalStackLayout>
+                                        <HorizontalStackLayout Spacing="5">
+                                            <Label Text="Price: " FontSize="12" TextColor="Black"/>
+                                            <Label Text="{Binding price, StringFormat='Price: {0:C2}'}" FontSize="12" TextColor="Black" />
+                                        </HorizontalStackLayout>
+                                    </StackLayout>
+
+                                    <StackLayout Grid.Column="2" 
+                                                 VerticalOptions="EndAndExpand" 
+                                                 HorizontalOptions="End" 
+                                                 Spacing="2">
+                                        <Grid VerticalOptions="End" 
+                                              HorizontalOptions="End" 
+                                              RowSpacing="10" 
+                                              ColumnSpacing="1">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+
+                                            <Button Text="X" 
+                                                    Grid.Row="0" 
+                                                    BackgroundColor="Red" 
+                                                    TextColor="Black" 
+                                                    Margin="2,20,0,4" 
+                                                    Padding="10"
+                                                    Clicked="DeleteCart"
+                                                    CommandParameter="{Binding cart_id}"
+                                                    WidthRequest="40" 
+                                                    HeightRequest="40" 
+                                                    HorizontalOptions="End" />
+
+                                            <CheckBox Grid.Row="1" 
+                                                      IsChecked="False" 
+                                                      CheckedChanged="foodChecked" 
+                                                      HorizontalOptions="End"
+                                                      Color="Black"
+                                                      VerticalOptions="Center" 
+                                                      Margin="2,0,-80,10" />
+
+                                            <Label x:Name="lblamount" 
+                                                   Grid.Row="2" 
+                                                   TextColor="Black"
+                                                   Text="{Binding total_amount, StringFormat='{0:C2}'}" 
+                                                   FontSize="12" 
+                                                   HorizontalOptions="End" 
+                                                   VerticalOptions="Center" 
+                                                   Margin="2,0,2,0" />
+                                        </Grid>
+                                    </StackLayout>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Static Footer -->
+        <StackLayout Grid.Row="1" BackgroundColor="#fff" Padding="10">
+            <Grid HorizontalOptions="FillAndExpand">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="Total Price "  
+                           TextColor="black" 
+                           FontSize="20" 
+                           VerticalOptions="Center" 
+                           FontAttributes="Bold"/>
+                    <Label Text="$0"  
+                           x:Name="lblComputedTotal" 
+                           TextColor="black" 
+                           FontSize="20" 
+                           VerticalOptions="Center" 
+                           FontAttributes="Bold"/>
+                </HorizontalStackLayout>
+
+                <Button Grid.Column="1" 
+                        Text="Checkout" 
+                        TextColor="black" 
+                        VerticalOptions="Center" 
+                        FontFamily="Bold" 
+                        FontAttributes="Bold"
+                        FontSize="10" 
+                        BackgroundColor="Transparent" 
+                        BorderColor="black" 
+                        BorderWidth="1"
+                        Clicked="CheckoutButton"/>
+            </Grid>
+        </StackLayout>
+
+        <StackLayout Grid.Row="2" BackgroundColor="#F15156" Padding="2" HorizontalOptions="Center">
+            <BoxView HorizontalOptions="FillAndExpand" BackgroundColor="Black" HeightRequest="3"/>
+            <Grid HorizontalOptions="FillAndExpand">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <HorizontalStackLayout Spacing="55">
+                    <ImageButton Source="home.png" 
+                   BackgroundColor="Transparent" 
+                   WidthRequest="50" 
+                   HeightRequest="40" 
+                   VerticalOptions="Center"
+                   Clicked="homeClicked"/>
+                    <ImageButton Source="cart.png" 
+                   BackgroundColor="Transparent" 
+                   WidthRequest="50" 
+                   HeightRequest="40" 
+                   VerticalOptions="Center"
+                   Clicked="CartClicked"/>
+                    <ImageButton Source="order.png" 
+                   BackgroundColor="Transparent" 
+                   WidthRequest="50" 
+                   HeightRequest="40" 
+                   VerticalOptions="Center"
+                   Clicked="OrderClicked"/>
+                </HorizontalStackLayout>
+            </Grid>
+        </StackLayout >
+    </Grid>
+</ContentPage>

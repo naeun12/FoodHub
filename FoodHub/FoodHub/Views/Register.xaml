@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FoodHub.Views.Register"
+             BackgroundColor="#F15156">
+
+    <ScrollView Padding="0">
+        <VerticalStackLayout Padding="0" Spacing="0">
+
+                <!-- Image Section -->
+                <VerticalStackLayout>
+                    <Border TranslationX="0" TranslationY="-100">
+                        <Image Source="registerwallpaper.jpg" 
+                    WidthRequest="500" 
+                    Aspect="AspectFit" 
+                    HorizontalOptions="Center" />
+                                </Border>
+                            </VerticalStackLayout>
+
+
+                <!-- Main Form Container -->
+                <Border BackgroundColor="White"
+                        Stroke="Transparent"
+                        TranslationX="0" TranslationY="-100"
+                        Padding="30"
+                        Margin="10"
+                        HorizontalOptions="Center"
+                        WidthRequest="350"
+                        HeightRequest="900"
+                        StrokeShape="RoundRectangle 30">
+
+                    <StackLayout Spacing="30" VerticalOptions="Start">
+                        <!-- Welcome Label -->
+                    <StackLayout Spacing="10" Padding="20">
+                        <Border Padding="10">
+                            <Label Text="Register" TextColor="Black" FontSize="30" 
+                      HorizontalOptions="Center" VerticalOptions="Center"
+                      FontAttributes="Bold" FontFamily="Arial"/>
+                                            </Border>
+                                            <!-- Add a bottom line using BoxView -->
+                        <BoxView HeightRequest="1" BackgroundColor="#F15156" 
+                    HorizontalOptions="FillAndExpand" Margin="0,10,0,0"/>
+                                        </StackLayout>
+
+                    <!-- Error Frame -->
+                        <Border Stroke="Red"
+                                BackgroundColor="Red"
+                                StrokeShape="RoundRectangle 10"
+                                Padding="10"
+                                IsVisible="False"
+                                x:Name="errorFrame">
+                            <Label Text="Error"
+                                   FontFamily="CustomFontAlias"
+                                   FontSize="15"
+                                   x:Name="errormessages"
+                                   TextColor="White"
+                                   HorizontalOptions="Center" />
+                        </Border>
+
+                        <!-- Form Fields -->
+                        <Entry BackgroundColor="Transparent"
+                               TextColor="Black"
+                               PlaceholderColor="Gray"
+                               WidthRequest="250"
+                               Placeholder="Firstname"
+                               FontSize="18"
+                               HorizontalOptions="Center"
+                               Margin="5,0"
+                               x:Name="txtFirstname"/>
+
+                        <Entry BackgroundColor="Transparent"
+                               TextColor="Black"
+                               WidthRequest="250"
+                               Placeholder="Lastname"
+                               PlaceholderColor="Gray"
+                               FontSize="18"
+                               HorizontalOptions="Center"
+                               Margin="5,0"
+                               x:Name="txtLastname"/>
+
+                        <Entry BackgroundColor="Transparent"
+                               TextColor="Black"
+                               PlaceholderColor="Gray"
+                               WidthRequest="250"
+                               Placeholder="Email Address"
+                               FontSize="18"
+                               HorizontalOptions="Center"
+                               Margin="5,0"
+                               x:Name="txtEmail"/>
+
+                        <Entry BackgroundColor="Transparent"
+                               TextColor="Black"
+                               PlaceholderColor="Gray"
+                               x:Name="txtPassword"
+                               WidthRequest="250"
+                               Placeholder="Password"
+                               FontSize="18"
+                               HorizontalOptions="Center"
+                               IsPassword="True"
+                               Margin="5,0"/>
+
+                        <Entry BackgroundColor="Transparent"
+                               TextColor="Black"
+                               PlaceholderColor="Gray"
+                               WidthRequest="250"
+                               x:Name="txtConfirmPassword"
+                               Placeholder="Confirm Password"
+                               FontSize="18"
+                               HorizontalOptions="Center"
+                               IsPassword="True"
+                               Margin="5,0"/>
+
+                        <!-- Show Password Checkbox -->
+                    <Border Stroke="Transparent"
+                        BackgroundColor="Transparent"
+                        StrokeShape="RoundRectangle 5"
+                        Padding="5"
+                        Margin="0,10,0,0"
+                        HeightRequest="35"
+                        HorizontalOptions="Start">
+                                        <Grid ColumnSpacing="10" RowSpacing="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <Label Text="Show Password"
+                               FontSize="16"
+                               TextColor="Black"
+                               VerticalOptions="Center"
+                               HorizontalOptions="Start" />
+
+                                            <CheckBox x:Name="termsCheckBox"
+                                  IsChecked="False"
+                                  Grid.Column="1"
+                                  HorizontalOptions="Start"
+                                  VerticalOptions="Center"
+                                  CheckedChanged="OnCheckedChanged" />
+                                        </Grid>
+                                    </Border>
+
+
+                    <!-- Submit Button -->
+                        <Button Text="Sign in"
+                                WidthRequest="250"
+                                HorizontalOptions="Center"
+                                BackgroundColor="Blue"
+                                TextColor="White"
+                                Margin="0,20,0,0"
+                                Clicked="OnAddPersonClicked"/>
+
+                        <!-- Navigation Links -->
+                        <Label Text="Already have an account?"
+                               FontFamily="CustomFontAlias"
+                               FontSize="12"
+                               TextColor="Black"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Sign in"
+                               TextColor="Blue"
+                               FontFamily="CustomFontAlias"
+                               FontSize="12"
+                               HorizontalOptions="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnLinkTapped"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+
+                    </StackLayout>
+                </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

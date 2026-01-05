@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FoodHub.Views.Login"
+             BackgroundColor="#F15156">
+
+    <ScrollView Padding="0">
+        
+        <VerticalStackLayout Padding="0" Spacing="0">
+            <VerticalStackLayout>
+                <Border TranslationX="0" TranslationY="-100">
+                    <Image Source="C:\Users\niiin\OneDrive\Desktop\it-elect2\FoodHub\FoodHub\FoodHub\Resources\Images\background.png" 
+                   WidthRequest="500" 
+                   Aspect="AspectFit" 
+                   HorizontalOptions="Center" />
+                </Border>
+            </VerticalStackLayout>
+
+
+            <Border Background="White"
+                    TranslationX="0" TranslationY="-100"
+                Stroke="Transparent"
+                Padding="20"
+                Margin="10"
+                HorizontalOptions="Center"
+                WidthRequest="350"
+                HeightRequest="650">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="30" />
+                </Border.StrokeShape>
+                <StackLayout Spacing="30" VerticalOptions="Center">
+                    <!-- Loading Frame -->
+                    <Border Padding="20" Background="Black" 
+                            HorizontalOptions="Center" VerticalOptions="Center"
+                            IsVisible="False" x:Name="loadingFrame">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Opacity="0.5" Radius="10" />
+                        </Border.Shadow>
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="20" />
+                        </Border.StrokeShape>
+                        
+                    </Border>
+
+                    <!-- Error Frame -->
+                    
+                    <StackLayout Spacing="10" Padding="20">
+                        <Border Padding="10">
+                            <Label Text="Login" TextColor="Black" FontSize="30" 
+               HorizontalOptions="Center" VerticalOptions="Center"
+               FontAttributes="Bold" FontFamily="Arial"/>
+                        </Border>
+                        <!-- Add a bottom line using BoxView -->
+                        <BoxView HeightRequest="1" 
+             HorizontalOptions="FillAndExpand" BackgroundColor="#F15156" Margin="0,10,0,0"/>
+                    </StackLayout>
+                    <Border Stroke="Red" Background="Red" Padding="10"
+    IsVisible="False" x:Name="errorFrame">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Opacity="0.5" Radius="10" />
+                        </Border.Shadow>
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                        <Label Text="Error"
+           FontFamily="CustomFontAlias"
+           FontSize="15"
+           x:Name="errormessages"
+           TextColor="White"
+           HorizontalOptions="Center" />
+                    </Border>
+
+
+
+
+                    <!-- Email Entry -->
+                    <Entry BackgroundColor="Transparent"
+                           IsTextPredictionEnabled="True"
+                           PlaceholderColor="Gray"
+                           TextColor="Black"
+                           WidthRequest="250"
+                           Placeholder="Email Address"
+                           FontSize="18"
+                           x:Name="txtemail"
+                           HorizontalOptions="Center"
+                           Margin="5,0" 
+                           />
+
+                    <!-- Password Entry -->
+                    <Entry x:Name="txtPassword" BackgroundColor="Transparent"
+                           TextColor="Black"
+                           WidthRequest="250"
+                           PlaceholderColor="Gray"
+                           Placeholder="Password"
+                           FontSize="18"
+                           HorizontalOptions="Center"
+                           IsPassword="True"
+                           Margin="5,0" />
+
+                    <!-- Show Password CheckBox -->
+                    <Border Stroke="Transparent" Background="Transparent" Padding="0" HeightRequest="25"
+                            HorizontalOptions="Start">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Opacity="0.5" Radius="5" />
+                        </Border.Shadow>
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="5" />
+                        </Border.StrokeShape>
+                        <Grid ColumnSpacing="10" RowSpacing="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <Label Text="Show Password"
+                                   FontSize="16"
+                                   TextColor="Black"
+                                   Grid.Column="0"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Center" />
+
+                            <CheckBox x:Name="termsCheckBox"
+                                      IsChecked="False"
+                                      Grid.Column="1"
+                                      HorizontalOptions="Start"
+                                      VerticalOptions="Center"
+                                      CheckedChanged="OnCheckedChanged" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Login Button -->
+                    <Button Text="Login"
+                            WidthRequest="250"
+                            HorizontalOptions="Center"
+                            BackgroundColor="#F15156"
+                            TextColor="White"
+                            Margin="0,20,0,0"
+                            Clicked="OnClickLogin" />
+
+                    <!-- Sign up Link -->
+                    <Label Text="Don't you already have an account?"
+                           FontFamily="CustomFontAlias"
+                           FontSize="12"
+                           TextColor="Black"
+                           HorizontalOptions="Center" />
+
+                    <Label Text="Sign up"
+                           TextColor="Blue"
+                           FontFamily="CustomFontAlias"
+                           FontSize="12"
+                           HorizontalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnLinkTapped" />
+                        </Label.GestureRecognizers>
+                    </Label>
+
+                </StackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

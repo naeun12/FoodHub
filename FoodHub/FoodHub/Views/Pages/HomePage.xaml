@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FoodHub.Views.Pages.HomePage"
+             BackgroundColor="#F15156">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout>
+                <Border TranslationX="0" TranslationY="-89">
+                    <Image Source="image3.jpg" 
+                           WidthRequest="566" 
+                           Aspect="AspectFit" 
+                           HorizontalOptions="Center" />
+                </Border>
+
+                <StackLayout Spacing="10" Padding="20" TranslationX="0" TranslationY="-100">
+                    <Border Padding="10">
+                        <Label Text="Top Rated Foods" TextColor="Black" FontSize="20" 
+                               HorizontalOptions="Start" VerticalOptions="Start"
+                               FontAttributes="Bold" FontFamily="Arial"/>
+                    </Border>
+                    <BoxView HeightRequest="1" BackgroundColor="Black" 
+                             HorizontalOptions="FillAndExpand" Margin="0,10,0,0"/>
+                </StackLayout>
+
+                <Grid>
+                    <CollectionView x:Name="FoodListView" 
+                                    Margin="20"
+                                    HorizontalOptions="Center" 
+                                    VerticalOptions="Center"
+                                    TranslationX="0" 
+                                    TranslationY="-120"
+                                    ItemsSource="{Binding FoodItems}">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10" />
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame HorizontalOptions="Center" 
+                                       CornerRadius="15" 
+                                       BorderColor="LightGray" 
+                                       HeightRequest="400" 
+                                       HasShadow="True" 
+                                       Padding="20" 
+                                       Margin="20" 
+                                       BackgroundColor="White" 
+                                       WidthRequest="250">
+                                    <VerticalStackLayout Spacing="10">
+                                        <Image Source="image1.jpg"
+                                               HeightRequest="100" 
+                                               WidthRequest="200" 
+                                               HorizontalOptions="Center" />
+                                        <BoxView HeightRequest="1" BackgroundColor="Black" 
+                                                 HorizontalOptions="FillAndExpand" Margin="0,10,0,0"/>
+                                        <Label Text="{Binding Id}">
+                                        </Label>
+                                        <Label Text="{Binding FoodName}" 
+                                               TextColor="Gray" 
+                                               FontSize="16" 
+                                               VerticalOptions="Center" 
+                                               HorizontalOptions="Center" />
+                                        
+                                        <Label Text="{Binding FoodCategory}" 
+                                               TextColor="Gray" 
+                                               FontSize="16" 
+                                               VerticalOptions="Center" 
+                                               HorizontalOptions="Center" />
+
+                                        <HorizontalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="10">
+                                            <Image Source="star.png" WidthRequest="30"  HeightRequest="50"></Image>
+                                            <Label Text="{Binding AvgRating, StringFormat='{0:F2}'}" 
+                                                   TextColor="Gray" 
+                                                   FontSize="16" 
+                                                   VerticalOptions="Center" 
+                                                   HorizontalOptions="Center" />
+                                        </HorizontalStackLayout>
+                                        <Label Text="{Binding Price, StringFormat='₱{0:F2}'}" 
+                                               TextColor="Gray" 
+                                               FontSize="16" 
+                                               VerticalOptions="Center" 
+                                               HorizontalOptions="Center" />
+                                        <HorizontalStackLayout HorizontalOptions="Center">
+                                            <Button Text="View" 
+                                                    BackgroundColor="#F15156" 
+                                                    TextColor="White" 
+                                                    HorizontalOptions="End" 
+                                                    Clicked="ClickedRateiewFood"
+                                                    CommandParameter="{Binding fkfood_id}" />
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Grid>
+
+                <!-- All Foods Section -->
+                <StackLayout Spacing="10" Padding="20" TranslationX="0" TranslationY="-130">
+                    <Border Padding="10">
+                        <Label Text="All Foods" TextColor="Black" FontSize="20" 
+                               HorizontalOptions="Center" VerticalOptions="Center"
+                               FontAttributes="Bold" FontFamily="Arial"/>
+                    </Border>
+                    <BoxView HeightRequest="1" BackgroundColor="Black" 
+                             HorizontalOptions="FillAndExpand" Margin="0,10,0,0"/>
+                </StackLayout>
+
+                <StackLayout>
+                    <Entry Placeholder="Search Category" PlaceholderColor="Gray" TranslationX="0" TranslationY="-140" BackgroundColor="White" TextColor="Black">
+                    </Entry>
+
+                    <!-- Allproducts CollectionView -->
+                    <Grid TranslationX="0" TranslationY="-120">
+                        <ScrollView Orientation="Vertical">
+                            <CollectionView x:Name="Allproducts" 
+                                            Margin="10"
+                                            ItemsSource="{Binding AllFoodItems}">
+                                <CollectionView.ItemsLayout>
+                                    <GridItemsLayout Orientation="Vertical" Span="2" />
+                                </CollectionView.ItemsLayout>
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <VerticalStackLayout>
+                                            <Frame HorizontalOptions="Center" 
+                                                   CornerRadius="10" 
+                                                   BorderColor="LightGray" 
+                                                   HeightRequest="320" 
+                                                   HasShadow="True" 
+                                                   Padding="10" 
+                                                   Margin="20"
+                                                   BackgroundColor="White" 
+                                                   WidthRequest="170">
+                                                <VerticalStackLayout Spacing="10">
+                                                    <Image Source="{Binding Images}"
+                                                           HeightRequest="150" 
+                                                           WidthRequest="160" 
+                                                           Aspect="AspectFill"
+                                                           HorizontalOptions="Center" />
+                                                    <Label Text="{Binding FoodName}" 
+                                                           TextColor="Black" 
+                                                           FontSize="14" 
+                                                           LineBreakMode="TailTruncation"
+                                                           HorizontalOptions="Center" 
+                                                           HorizontalTextAlignment="Center" />
+                                                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
+                                                        <Label Text="{Binding FoodCategory}" 
+                                                               TextColor="Black" 
+                                                               FontSize="14" />
+                                                    </HorizontalStackLayout>
+                                                    <VerticalStackLayout Spacing="0" HorizontalOptions="Center">
+                                                        <Label Text="{Binding Price, StringFormat='₱{0:F2}'}" 
+                                                               TextColor="Black" 
+                                                               FontSize="14" 
+                                                               FontAttributes="Bold" />
+                                                    </VerticalStackLayout>
+                                                    <Button Text="View" BackgroundColor="#F15156" Clicked="ClickedViewFood" CommandParameter="{Binding Id}"/>
+                                                </VerticalStackLayout>
+                                            </Frame>
+                                        </VerticalStackLayout>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </ScrollView>
+                    </Grid>
+
+                    <!-- Pagination Buttons -->
+                    <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+                        <Button Text="Prev" Clicked="prevButton" WidthRequest="150" BackgroundColor="#fff" TextColor="Black" FontAttributes="Bold" />
+                        <Button Text="Next" Clicked="nextButton" WidthRequest="150" BackgroundColor="#fff" TextColor="Black" FontAttributes="Bold" />
+                    </HorizontalStackLayout>
+                </StackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Navigation Bar -->
+        <StackLayout Grid.Row="1" BackgroundColor="#F15156" Padding="2" HorizontalOptions="Center">
+            <BoxView HorizontalOptions="FillAndExpand" BackgroundColor="Black" HeightRequest="3"/>
+            <Grid HorizontalOptions="FillAndExpand">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <HorizontalStackLayout Spacing="55">
+                    <ImageButton Source="home.png" 
+                                 BackgroundColor="Transparent" 
+                                 WidthRequest="50" 
+                                 HeightRequest="40" 
+                                 VerticalOptions="Center"
+                                 Clicked="homeClicked"/>
+                    <ImageButton Source="cart.png" 
+                                 BackgroundColor="Transparent" 
+                                 WidthRequest="50" 
+                                 HeightRequest="40" 
+                                 VerticalOptions="Center"
+                                 Clicked="CartClicked"/>
+                    <ImageButton Source="order.png" 
+                                 BackgroundColor="Transparent" 
+                                 WidthRequest="50" 
+                                 HeightRequest="40" 
+                                 VerticalOptions="Center"
+                                 Clicked="OrderClicked"/>
+                </HorizontalStackLayout>
+            </Grid>
+        </StackLayout>
+    </Grid>
+</ContentPage>

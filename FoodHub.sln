@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35818.85 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FoodHub", "FoodHub\FoodHub\FoodHub.csproj", "{6FC4B92C-F856-4D8E-ADC9-FE0B87E74A59}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FoodHub.Shared", "FoodHub\FoodHub.Shared\FoodHub.Shared.csproj", "{8F7BDF1A-B87C-4418-BA52-954B8653CC79}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FoodHub.Web", "FoodHub\FoodHub.Web\FoodHub.Web.csproj", "{3E716F29-1604-49E1-BCE6-F97FE6BA6814}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6FC4B92C-F856-4D8E-ADC9-FE0B87E74A59}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6FC4B92C-F856-4D8E-ADC9-FE0B87E74A59}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6FC4B92C-F856-4D8E-ADC9-FE0B87E74A59}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6FC4B92C-F856-4D8E-ADC9-FE0B87E74A59}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8F7BDF1A-B87C-4418-BA52-954B8653CC79}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8F7BDF1A-B87C-4418-BA52-954B8653CC79}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8F7BDF1A-B87C-4418-BA52-954B8653CC79}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8F7BDF1A-B87C-4418-BA52-954B8653CC79}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3E716F29-1604-49E1-BCE6-F97FE6BA6814}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3E716F29-1604-49E1-BCE6-F97FE6BA6814}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3E716F29-1604-49E1-BCE6-F97FE6BA6814}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3E716F29-1604-49E1-BCE6-F97FE6BA6814}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C118331D-BF73-448F-930F-4E9FE36288B0}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,93 @@
+﻿@page "/"
+@inject NavigationManager Navigation
+
+<div class="container-md d-flex justify-content-center align-items-center vh-100 text-white">
+    <div class="container-fluid w-50 h-auto bg-success p-4 rounded">
+        <div class="container d-flex justify-content-center form-select-lg">
+            <!--<img src="images/loginicon.jpg" alt="Admin Logo" class="img-fluid mb-4" style="max-width: 150px;" />-->
+            <label class="ms-2">Admin Login</label>
+        </div>
+        @if (displayError)
+        {
+            <div class="container d-flex justify-content-center form-select-lg" @bind="displayError">
+                <label class="ms-2 alert alert-danger">Please Fill The Blanks!!</label>
+            </div>
+        }
+        @if (wrongAdminAccount)
+        {
+            <div class="container d-flex justify-content-center form-select-lg" @bind="displayError">
+                <label class="ms-2 alert alert-danger">Wrong Admin account!!</label>
+            </div>
+        }
+
+        <div class="mb-3">
+            <label for="adminAccount" class="form-label text-blue">Admin Account</label>
+            <input type="text" class="form-control" @bind="adminAccount" id="adminAccount" placeholder="Enter Admin account" name="adminAccount" />
+        </div>
+        <div class="mb-3">
+            <label for="adminPassword" class="form-label text-blue">Admin Password</label>
+            <input type="password" @bind="adminPassword" class="form-control" id="adminPassword" placeholder="Enter Admin Password" name="adminPassword" />
+        </div>
+        <div class="form-check mb-3">
+            <input type="checkbox" class="form-check-input" id="btncheckbox">
+            <label for="showPassword" class="form-check-label text-blue">Show Password</label>
+        </div>
+        <div class="text-center">
+            <button class="btn btn-primary text-white w-50" @onclick="btnLogin">Sign in</button>
+        </div>
+    </div>
+</div>
+<script>
+    var btncheckbox = document.getElementById("btncheckbox");
+    var passwordInput = document.getElementById("adminPassword");
+    btncheckbox.addEventListener("click",function (){
+    if(btncheckbox.checked )
+    {
+    passwordInput.type = "text";
+    }
+    else
+    {
+    passwordInput.type = "password";
+    }
+    });
+
+</script>
+
+@code {
+    private string adminAccount = string.Empty;
+    private string adminPassword = string.Empty;
+    private bool displayError = false;
+    private bool wrongAdminAccount = false;
+    private void btnLogin()
+    {
+        if (string.IsNullOrWhiteSpace(adminAccount) || string.IsNullOrWhiteSpace(adminPassword))
+        {
+            Console.WriteLine("Please fill in both fields.");
+            displayError = true;
+        }
+        else
+        {
+            if (adminAccount == "admin" && adminPassword == "admin123")
+            {
+                wrongAdminAccount = false;
+                Navigation.NavigateTo("/CustomerManagement");
+
+
+            }
+            else
+            {
+                wrongAdminAccount = true;
+                displayError = false;
+
+
+
+            }
+            displayError = false;
+
+
+
+        }
+
+    }
+
+}

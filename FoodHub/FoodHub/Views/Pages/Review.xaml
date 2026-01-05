@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FoodHub.Views.Pages.Review"
+             BackgroundColor="#F15156">
+    <ScrollView>
+ 
+    <VerticalStackLayout>
+            <VerticalStackLayout>
+                <Label Text="Food Review" HorizontalOptions="Center" FontSize="30" Padding="3"> 
+                </Label>
+                <BoxView HorizontalOptions="FillAndExpand" BackgroundColor="Black" HeightRequest="3" />
+                <HorizontalStackLayout>
+                    <Button Text="Load More Review" BackgroundColor="Gray">
+                    </Button>
+                    <Button Text="Top Rated Review" BackgroundColor="Gray">
+                    </Button>
+                    <Button Text="Newest Review" BackgroundColor="Gray">
+                    </Button>
+                </HorizontalStackLayout>
+                <VerticalStackLayout Padding="10">
+                    <Frame BackgroundColor="White">
+                        <StackLayout>
+                            <HorizontalStackLayout Spacing="10">
+                                <Label Text="Lance Monsanto"  TextColor="Gray">
+                                </Label>
+                                <Label HorizontalOptions="End" Text="4/5" TextColor="Gray">
+                                </Label>
+                                <Image Source="star.png" WidthRequest="15">
+                                </Image>
+                            </HorizontalStackLayout>
+                            <StackLayout>
+                                <Label HorizontalOptions="Start" Padding="10" Text="Review" TextColor="Gray">
+                                </Label>
+
+                                <Label HorizontalOptions="Start" Padding="5" Text="Way Lami Ni????" TextColor="Gray">
+                                </Label>
+                                <BoxView HorizontalOptions="FillAndExpand" BackgroundColor="Gray" HeightRequest="1" />
+
+                            </StackLayout>
+                            
+                        </StackLayout>
+                       
+                    </Frame>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

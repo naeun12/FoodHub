@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FoodHub.Views.Pages.SuccessfullyOrder"
+             BackgroundColor="#F15156"
+             xmlns:control="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs">
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+
+        </Grid.RowDefinitions>
+
+        <ScrollView  Grid.Row="0">
+
+            <VerticalStackLayout Padding="0">
+                <ImageButton Clicked="BackButton" Source="arrow.jpg" WidthRequest="50" BackgroundColor="Transparent" HeightRequest="50" HorizontalOptions="Start" Margin="0,0,2,30" VerticalOptions="Start">
+                </ImageButton>
+                <Label Text="My Orders" FontSize="30" FontAttributes="Bold" HorizontalOptions="Center" TextColor="Black"/>
+                <BoxView HorizontalOptions="FillAndExpand" BackgroundColor="Black" HeightRequest="3"/>
+                <CollectionView x:Name="OrderListview">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                    </CollectionView.ItemsLayout>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <StackLayout>
+
+                                <Frame BackgroundColor="White" BorderColor="Black" Padding="30" CornerRadius="5" Margin="0,10,0,0">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+
+                                        </Grid.RowDefinitions>
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+
+                                        </Grid.ColumnDefinitions>
+                                        <!-- Food Image -->
+                                        <Image Grid.RowSpan="2" Source="image1.jpg" WidthRequest="100" HeightRequest="100" HorizontalOptions="Start" VerticalOptions="Center"/>
+
+                                        <!-- Food Information -->
+                                        <StackLayout Grid.Column="1" VerticalOptions="End" HorizontalOptions="Start" Spacing="8" Padding="5">
+                                            <HorizontalStackLayout Spacing="5">
+                                                <Label Text="Food Name: " TextColor="Black" FontSize="12"/>
+                                                <Label Text="{Binding food_name}" TextColor="Black" FontSize="12"/>
+                                            </HorizontalStackLayout>
+                                            <HorizontalStackLayout Spacing="5">
+                                                <Label Text="Category: " TextColor="Black" FontSize="12"/>
+                                                <Label Text="{Binding food_category}" TextColor="Black" FontSize="12"/>
+                                            </HorizontalStackLayout>
+                                            <HorizontalStackLayout Spacing="5">
+                                                <Label Text="Quantity: " TextColor="Black" FontSize="12"/>
+                                                <Label Text="{Binding quantity}" TextColor="Black" FontSize="12"/>
+                                            </HorizontalStackLayout>
+                                            <HorizontalStackLayout Spacing="5">
+                                                <Label Text="Price: " TextColor="Black" FontSize="12"/>
+                                                <Label Text="{Binding price, StringFormat=': {0:C2}'}" TextColor="Black" FontSize="12" />
+
+                                            </HorizontalStackLayout>
+
+
+                                        </StackLayout>
+
+                                    </Grid>
+
+
+                                </Frame>
+                                <BoxView HorizontalOptions="FillAndExpand" BackgroundColor="Black" HeightRequest="3"/>
+                                <Frame BackgroundColor="White">
+                                    <Grid Padding="2">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <HorizontalStackLayout Spacing="10" >
+                                            <Label Text="{Binding order_date, StringFormat='Order Date: {0:dd/MM/yyyy HH:mm}'}" 
+                                             Grid.Row="0" 
+                                             Grid.Column="1" 
+                                            VerticalOptions="Start" 
+                                             TextColor="Black"/>
+                                        </HorizontalStackLayout>
+                                        <Label Text="{Binding price, StringFormat='Total Amount: {0:C2}'}" TextColor="Black" Grid.Row="1" Grid.Column="0" VerticalOptions="Start" HorizontalOptions="Start" />
+
+
+
+
+                                        <Label Text="{Binding status}" Grid.Row="1" Grid.Column="1" HorizontalOptions="End" VerticalOptions="Center" 
+                                         TextColor="Green" FontAttributes="Bold" Margin="0,0,10,0"/>
+
+                                    </Grid>
+                                </Frame>
+                              
+                                <Label Text="Review and Rate" HorizontalOptions="Center" Padding="5">
+                                </Label>
+                                <HorizontalStackLayout Spacing="20" Padding="10">
+                                    <Label Text="Rate" FontSize="20" >
+                                    </Label>
+                                    <control:SfRating 
+                                    HorizontalOptions="Start" 
+                                    ItemCount="5" 
+                                    ItemSize="20" 
+                                    BackgroundColor="Transparent" 
+                                    ItemSpacing="10" 
+                                    Value="{Binding RatingValue, Mode=TwoWay}" />
+                                </HorizontalStackLayout>
+
+
+                                        <Editor 
+                                        Placeholder="Enter your review here..." 
+                                        HeightRequest="100" 
+                                        AutoSize="TextChanges" 
+                                        BackgroundColor="Wheat"
+                                        PlaceholderColor="Gray"
+                                        TextColor="Black" 
+                                        Margin="0"
+                                        Text="{Binding ReviewMessage, Mode=TwoWay}" />
+                                    <Button 
+                                    Text="Submit Rate and Review" 
+                                   
+                                    TextColor="White" 
+                                    Clicked="SubmitReview" 
+                                    CommandParameter="{Binding .}" 
+                                    HorizontalOptions="Center" 
+                                    WidthRequest="200" 
+                                    Margin="0,10,0,0" />        
+                                <BoxView HorizontalOptions="FillAndExpand" BackgroundColor="Black" HeightRequest="3"/>
+                                
+
+
+                            </StackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+        <StackLayout Grid.Row="1" BackgroundColor="#F15156" Padding="2" HorizontalOptions="Center">
+            <BoxView HorizontalOptions="FillAndExpand" BackgroundColor="Black" HeightRequest="3"/>
+            <Grid HorizontalOptions="FillAndExpand">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <HorizontalStackLayout Spacing="55">
+                    <ImageButton Source="home.png" 
+                  BackgroundColor="Transparent" 
+                  WidthRequest="50" 
+                  HeightRequest="40" 
+                  VerticalOptions="Center"
+                  Clicked="homeClicked"/>
+                    <ImageButton Source="cart.png" 
+                  BackgroundColor="Transparent" 
+                  WidthRequest="50" 
+                  HeightRequest="40" 
+                  VerticalOptions="Center"
+                  Clicked="CartClicked"/>
+                    <ImageButton Source="order.png" 
+                  BackgroundColor="Transparent" 
+                  WidthRequest="50" 
+                  HeightRequest="40" 
+                  VerticalOptions="Center"
+                  Clicked="OrderClicked"/>
+                </HorizontalStackLayout>
+            </Grid>
+        </StackLayout>
+    </Grid>
+</ContentPage>
